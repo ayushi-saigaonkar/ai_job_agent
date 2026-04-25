@@ -1,0 +1,33 @@
+<% content_for :title, "#{@job.title} · #{@job.company}" %>
+
+<p class="small"><%= link_to "← Back to jobs", jobs_path %></p>
+
+<h1><%= @job.title %></h1>
+<p class="muted">
+  <strong><%= @job.company %></strong> · <%= @job.location %>
+  <% if @job.remote %> · <span class="tag remote">Remote</span><% end %>
+</p>
+
+<p class="muted small">
+  <%= @job.seniority&.titleize %><%= " · #{@job.employment_type}" if @job.employment_type %>
+  <% if @job.salary_range %> · <%= @job.salary_range %><% end %>
+  <% if @job.posted_at %> · posted <%= time_ago_in_words(@job.posted_at) %> ago<% end %>
+</p>
+
+<div class="card">
+  <h3>Skills</h3>
+  <% @job.skills.each do |s| %><span class="tag"><%= s %></span><% end %>
+</div>
+
+<div class="card">
+  <h3>Job description</h3>
+  <div class="jd-body"><%= simple_format @job.description %></div>
+</div>
+
+<% if @job.apply_url.present? %>
+  <p><a href="<%= @job.apply_url %>" target="_blank" rel="noopener" class="btn">Open apply page ↗</a></p>
+<% end %>
+
+<p class="muted small">
+  Match scoring (Slice 2) and cover letter generation (Slice 3) will appear here.
+</p>

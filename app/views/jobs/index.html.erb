@@ -1,0 +1,41 @@
+<% content_for :title, "Jobs" %>
+
+<h1>Jobs <span class="muted small">(<%= @jobs.size %> showing)</span></h1>
+
+<%= form_with url: jobs_path, method: :get, local: true, class: "filters" do %>
+  <input type="text"   name="q"     value="<%= @q %>"     placeholder="Search title, company, JD…">
+  <select name="skill">
+    <option value="">All skills</option>
+    <% @all_skills.each do |s| %>
+      <option value="<%= s %>" <%= "selected" if s == @skill %>><%= s %></option>
+    <% end %>
+  </select>
+  <label>
+    <input type="checkbox" name="remote" value="true" <%= "checked" if @remote %>>
+    Remote only
+  </label>
+  <button type="submit" class="btn">Filter</button>
+  <%= link_to "Reset", jobs_path, class: "btn btn-ghost" %>
+<% end %>
+
+<ul class="job-list">
+  <% @jobs.each do |job| %>
+    <li>
+      <%= link_to job.title, job, class: "brand" %>
+      <span class="meta">· <%= job.company %> · <%= job.location %></span>
+      <% if job.salary_range %><span class="meta">· <%= job.salary_range %></span><% end %>
+      <div class="meta small">
+        <%= job.seniority&.titleize %><%= " · #{job.employment_type}" if job.employment_type %>
+        <% if job.posted_at %> · posted <%= time_ago_in_words(job.posted_at) %> ago<% end %>
+      </div>
+      <div class="skills">
+        <% if job.remote %><span class="tag remote">Remote</span><% end %>
+        <% job.skills.first(8).each do |s| %><span class="tag"><%= s %></span><% end %>
+      </div>
+    </li>
+  <% end %>
+</ul>
+
+<% if @jobs.empty? %>
+  <p class="muted">No jobs match those filters.</p>
+<% end %>

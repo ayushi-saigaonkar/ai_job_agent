@@ -1,0 +1,31 @@
+rails_remote:
+  external_id:     fixture-001
+  source:          seed
+  title:           Senior Ruby on Rails Engineer
+  company:         Acme Corp
+  location:        Remote (EU)
+  remote:          true
+  employment_type: full-time
+  seniority:       senior
+  salary_min:      90000
+  salary_max:      130000
+  currency:        EUR
+  description:     We are looking for a senior Rails engineer.
+  apply_url:       https://example.com/jobs/001
+  posted_at:       <%= 3.days.ago.iso8601 %>
+  skills:          ["Ruby", "Ruby on Rails", "PostgreSQL"]
+
+devops_onsite:
+  external_id:     fixture-002
+  source:          seed
+  title:           DevOps Engineer
+  company:         Beta Inc
+  location:        Bangalore, India
+  remote:          false
+  employment_type: full-time
+  seniority:       mid
+  currency:        INR
+  description:     Kubernetes and AWS work in our Bangalore office.
+  apply_url:       https://example.com/jobs/002
+  posted_at:       <%= 1.day.ago.iso8601 %>
+  skills:          ["Kubernetes", "AWS", "Terraform"]

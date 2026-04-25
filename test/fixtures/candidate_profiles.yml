@@ -1,0 +1,11 @@
+ayushi:
+  full_name:        Ayushi Saigaonkar
+  email:            tech.group@mirraw.com
+  phone:            +91-1234567890
+  location:         Mumbai, India
+  headline:         Full-Stack Engineer
+  summary:          Five years of Rails at Mirraw.
+  base_resume:      "# Resume\n\n## Experience\n- Mirraw"
+  years_experience: 5
+  skills:           ["Ruby", "Ruby on Rails", "PostgreSQL"]
+  desired_roles:    ["Senior Rails Engineer"]

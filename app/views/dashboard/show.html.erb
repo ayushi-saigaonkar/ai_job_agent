@@ -1,0 +1,37 @@
+<% content_for :title, "Dashboard" %>
+
+<h1>Dashboard</h1>
+
+<% if @profile %>
+  <p class="muted">Signed in as <strong><%= @profile.full_name %></strong> · <%= @profile.headline %></p>
+<% else %>
+  <p class="flash flash-alert">No candidate profile seeded. Run <code>bin/rails db:seed</code>.</p>
+<% end %>
+
+<div class="stat-grid">
+  <div class="stat">
+    <div class="num"><%= @jobs_count %></div>
+    <div class="label">Jobs in pool</div>
+  </div>
+  <div class="stat">
+    <div class="num">—</div>
+    <div class="label">Scored (Slice 2)</div>
+  </div>
+  <div class="stat">
+    <div class="num">—</div>
+    <div class="label">Applications (Slice 4)</div>
+  </div>
+</div>
+
+<h2>Recent jobs</h2>
+<ul class="job-list">
+  <% @recent_jobs.each do |job| %>
+    <li>
+      <%= link_to job.title, job, class: "brand" %>
+      <span class="meta">· <%= job.company %> · <%= job.location %><%= " · Remote" if job.remote %></span>
+      <% if job.salary_range %><span class="meta">· <%= job.salary_range %></span><% end %>
+    </li>
+  <% end %>
+</ul>
+
+<p><%= link_to "Browse all jobs →", jobs_path, class: "btn btn-ghost" %></p>

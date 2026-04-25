@@ -1,0 +1,77 @@
+# Edit this file to match your real profile, then run `bin/rails app:reseed`.
+# Markdown is fine in any of the text fields.
+full_name: "Ayushi Saigaonkar"
+email: "tech.group@mirraw.com"
+phone: "+91-XXXXXXXXXX"
+location: "Mumbai, India"
+headline: "Full-Stack Engineer · Ruby on Rails · 5+ years"
+years_experience: 5
+skills:
+  - Ruby
+  - Ruby on Rails
+  - PostgreSQL
+  - Redis
+  - Hotwire
+  - Turbo
+  - Stimulus
+  - Sidekiq
+  - Solid Queue
+  - JavaScript
+  - HTML/CSS
+  - REST APIs
+  - GraphQL
+  - RSpec
+  - Minitest
+  - Docker
+  - Git
+desired_roles:
+  - Senior Rails Engineer
+  - Full-Stack Engineer
+  - Backend Engineer
+summary: |
+  Full-stack engineer with 5+ years building production Rails applications at
+  Mirraw — high-volume e-commerce systems serving lakhs of orders. Strong on
+  the backend (PostgreSQL, Sidekiq, REST/GraphQL APIs) and increasingly fluent
+  on the frontend (Hotwire, Stimulus). Recently exploring AI integration —
+  this project (ai_job_agent) is a working demo of Claude API + tool use +
+  prompt caching inside a Rails 8 + Turbo Streams app.
+base_resume: |
+  # Ayushi Saigaonkar
+  **Full-Stack Engineer** · Mumbai · tech.group@mirraw.com · github.com/yourhandle
+
+  ## Summary
+  Full-stack engineer with 5+ years building and maintaining Ruby on Rails
+  applications in production at Mirraw, an India-based e-commerce platform.
+  Comfortable across the stack — PostgreSQL data modeling, Sidekiq background
+  pipelines, REST and GraphQL APIs, and Hotwire-driven frontends. Currently
+  exploring AI integration patterns (Claude API, tool use, prompt caching).
+
+  ## Experience
+
+  ### Mirraw — Software Engineer (2020 – Present)
+  - Maintained and extended the core Rails 6 → 7 → 8 e-commerce monolith
+    serving thousands of daily orders.
+  - Built and tuned background processing pipelines on Sidekiq for order
+    fulfilment, inventory sync, and notification delivery.
+  - Designed and shipped REST + GraphQL endpoints consumed by mobile and web
+    clients (mirraw-mobile, mirraw_desktop).
+  - Worked across the stack — Rails models, controllers, ERB views, Stimulus
+    controllers, and Turbo Streams interactions.
+  - Wrote integration and system tests in RSpec / Minitest; participated in
+    code review and incident response on call.
+
+  ## Side Projects
+
+  ### ai_job_agent (2026)
+  Rails 8 portfolio project — an AI-powered job assistant built around
+  Claude API. Demonstrates: tool-use for structured output, prompt caching
+  for >90% input-token savings on bulk runs, Solid Queue background scoring,
+  Turbo Stream live UI updates. Repo: github.com/yourhandle/ai_job_agent.
+
+  ## Skills
+  Ruby, Rails 8, PostgreSQL, Redis, Hotwire (Turbo + Stimulus), Sidekiq,
+  Solid Queue, REST + GraphQL, JavaScript, RSpec, Minitest, Docker, Git,
+  Anthropic Claude API.
+
+  ## Education
+  B.E. Computer Science · [University Name] · [Year]

@@ -1,0 +1,31 @@
+<% content_for :title, "Profile · #{@profile.full_name}" %>
+
+<h1><%= @profile.full_name %></h1>
+<p class="muted"><%= @profile.headline %></p>
+<p class="muted small">
+  <%= @profile.email %><% if @profile.phone.present? %> · <%= @profile.phone %><% end %>
+  <% if @profile.location.present? %> · <%= @profile.location %><% end %>
+  <% if @profile.years_experience %> · <%= @profile.years_experience %> yrs experience<% end %>
+</p>
+
+<p><%= link_to "Edit profile", edit_profile_path, class: "btn" %></p>
+
+<div class="card">
+  <h3>Summary</h3>
+  <p><%= simple_format @profile.summary %></p>
+</div>
+
+<div class="card">
+  <h3>Skills</h3>
+  <% @profile.skills.each do |s| %><span class="tag"><%= s %></span><% end %>
+</div>
+
+<div class="card">
+  <h3>Desired roles</h3>
+  <% @profile.desired_roles.each do |r| %><span class="tag"><%= r %></span><% end %>
+</div>
+
+<div class="card">
+  <h3>Base resume (Markdown)</h3>
+  <pre class="jd-body"><%= @profile.base_resume %></pre>
+</div>

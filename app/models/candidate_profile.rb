@@ -1,0 +1,8 @@
+class CandidateProfile < ApplicationRecord
+  validates :full_name, :email, presence: true
+  validates :email, uniqueness: { case_sensitive: false }
+
+  def self.instance
+    first || raise(ActiveRecord::RecordNotFound, "CandidateProfile not seeded yet — run bin/rails db:seed")
+  end
+end
