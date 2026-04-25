@@ -16,6 +16,9 @@ gem "importmap-rails"
 gem "turbo-rails"
 gem "stimulus-rails"
 
+# Claude API integration (Slice 2). Pin major version so SDK changes don't surprise us.
+gem "anthropic", "~> 1.0"
+
 # Use Active Model has_secure_password [https://guides.rubyonrails.org/active_model_basics.html#securepassword]
 # gem "bcrypt", "~> 3.1.7"
 
@@ -57,4 +60,8 @@ group :development, :test do
 
   # Load .env into ENV in development/test (CLAUDE_API_KEY etc.)
   gem "dotenv-rails"
+
+  # Stub HTTP for tests; record real Anthropic responses to fixtures.
+  gem "webmock"
+  gem "vcr"
 end

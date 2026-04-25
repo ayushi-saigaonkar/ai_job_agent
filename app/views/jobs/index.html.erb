@@ -1,6 +1,15 @@
 <% content_for :title, "Jobs" %>
 
-<h1>Jobs <span class="muted small">(<%= @jobs.size %> showing)</span></h1>
+<%= turbo_stream_from "jobs:scoring" %>
+
+<div class="page-header">
+  <h1>Jobs <span class="muted small">(<%= @jobs.size %> showing)</span></h1>
+  <%= button_to "Score all unscored jobs",
+                score_all_jobs_path,
+                method: :post,
+                class: "btn",
+                data:  { turbo_method: :post } %>
+</div>
 
 <%= form_with url: jobs_path, method: :get, local: true, class: "filters" do %>
   <input type="text"   name="q"     value="<%= @q %>"     placeholder="Search title, company, JD…">
@@ -21,6 +30,7 @@
 <ul class="job-list">
   <% @jobs.each do |job| %>
     <li>
+      <%= render "jobs/score_badge", job: job, match: job.job_match %>
       <%= link_to job.title, job, class: "brand" %>
       <span class="meta">· <%= job.company %> · <%= job.location %></span>
       <% if job.salary_range %><span class="meta">· <%= job.salary_range %></span><% end %>

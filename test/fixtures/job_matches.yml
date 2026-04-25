@@ -1,0 +1,16 @@
+strong_match:
+  job:                 rails_remote
+  candidate_profile:   ayushi
+  score:               88
+  verdict:             strong
+  reasoning:           "Deep Rails + PostgreSQL overlap; remote-friendly."
+  strengths:
+    - "5+ years Rails"
+    - "Strong PostgreSQL"
+    - "Sidekiq experience"
+  gaps: []
+  model:               stub-model
+  prompt_tokens:       120
+  completion_tokens:   80
+  cached_input_tokens: 100
+  scored_at:           <%= 1.hour.ago.iso8601 %>

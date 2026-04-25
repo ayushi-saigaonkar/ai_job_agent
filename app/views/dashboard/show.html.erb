@@ -14,19 +14,42 @@
     <div class="label">Jobs in pool</div>
   </div>
   <div class="stat">
-    <div class="num">—</div>
-    <div class="label">Scored (Slice 2)</div>
+    <div class="num"><%= @scored_count %> / <%= @jobs_count %></div>
+    <div class="label">Scored</div>
   </div>
   <div class="stat">
-    <div class="num">—</div>
-    <div class="label">Applications (Slice 4)</div>
+    <div class="num"><%= @prompt_tokens + @completion_tokens %></div>
+    <div class="label">Total tokens used</div>
+  </div>
+  <div class="stat">
+    <div class="num"><%= @cached_tokens %></div>
+    <div class="label">Cached input tokens (≈ 0.1× price)</div>
   </div>
 </div>
+
+<p>
+  <%= button_to "Score all unscored jobs", score_all_jobs_path,
+                method: :post, class: "btn", data: { turbo_method: :post } %>
+</p>
+
+<% if @top_matches.any? %>
+  <h2>Top matches</h2>
+  <ul class="job-list">
+    <% @top_matches.each do |job| %>
+      <li>
+        <%= render "jobs/score_badge", job: job, match: job.job_match %>
+        <%= link_to job.title, job, class: "brand" %>
+        <span class="meta">· <%= job.company %> · <%= job.location %></span>
+      </li>
+    <% end %>
+  </ul>
+<% end %>
 
 <h2>Recent jobs</h2>
 <ul class="job-list">
   <% @recent_jobs.each do |job| %>
     <li>
+      <%= render "jobs/score_badge", job: job, match: job.job_match %>
       <%= link_to job.title, job, class: "brand" %>
       <span class="meta">· <%= job.company %> · <%= job.location %><%= " · Remote" if job.remote %></span>
       <% if job.salary_range %><span class="meta">· <%= job.salary_range %></span><% end %>

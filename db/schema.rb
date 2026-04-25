@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_04_25_174138) do
+ActiveRecord::Schema[8.1].define(version: 2026_04_25_180659) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -29,6 +29,26 @@ ActiveRecord::Schema[8.1].define(version: 2026_04_25_174138) do
     t.integer "years_experience"
     t.index ["email"], name: "index_candidate_profiles_on_email", unique: true
     t.index ["skills"], name: "index_candidate_profiles_on_skills", using: :gin
+  end
+
+  create_table "job_matches", force: :cascade do |t|
+    t.integer "cached_input_tokens", default: 0
+    t.bigint "candidate_profile_id", null: false
+    t.integer "completion_tokens", default: 0
+    t.datetime "created_at", null: false
+    t.jsonb "gaps", default: []
+    t.bigint "job_id", null: false
+    t.text "last_error"
+    t.string "model"
+    t.integer "prompt_tokens", default: 0
+    t.text "reasoning"
+    t.integer "score"
+    t.datetime "scored_at"
+    t.jsonb "strengths", default: []
+    t.datetime "updated_at", null: false
+    t.string "verdict"
+    t.index ["candidate_profile_id"], name: "index_job_matches_on_candidate_profile_id"
+    t.index ["job_id"], name: "index_job_matches_on_job_id", unique: true
   end
 
   create_table "jobs", force: :cascade do |t|
@@ -53,4 +73,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_04_25_174138) do
     t.index ["posted_at"], name: "index_jobs_on_posted_at"
     t.index ["skills"], name: "index_jobs_on_skills", using: :gin
   end
+
+  add_foreign_key "job_matches", "candidate_profiles"
+  add_foreign_key "job_matches", "jobs"
 end

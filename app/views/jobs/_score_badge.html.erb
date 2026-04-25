@@ -1,0 +1,9 @@
+<%# locals: (job:, match: nil) %>
+<span id="<%= dom_id(job, :score_badge) %>" class="score-badge <%= match ? "score-#{match.verdict}" : "score-unscored" %>">
+  <% if match %>
+    <%= match.score %>
+    <span class="score-verdict"><%= match.verdict %></span>
+  <% else %>
+    —
+  <% end %>
+</span>

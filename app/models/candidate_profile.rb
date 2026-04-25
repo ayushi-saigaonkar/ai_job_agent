@@ -1,4 +1,6 @@
 class CandidateProfile < ApplicationRecord
+  has_many :job_matches, dependent: :destroy
+
   validates :full_name, :email, presence: true
   validates :email, uniqueness: { case_sensitive: false }
 

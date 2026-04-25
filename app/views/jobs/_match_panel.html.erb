@@ -1,0 +1,47 @@
+<%# locals: (job:, match: nil) %>
+<div id="<%= dom_id(job, :match_panel) %>" class="card match-panel">
+  <% if match.nil? || match.score.nil? %>
+    <h3>Match score</h3>
+    <p class="muted">Not scored yet.</p>
+    <%= button_to "Score this job", job_job_match_path(job),
+                  method: :post,
+                  class: "btn",
+                  data: { turbo_method: :post } %>
+    <% if match&.last_error.present? %>
+      <p class="errors small"><strong>Last error:</strong> <%= match.last_error %></p>
+    <% end %>
+  <% else %>
+    <div class="match-header">
+      <%= render "jobs/score_badge", job: job, match: match %>
+      <div>
+        <h3 class="inline">Match: <%= match.score %>/100 · <%= match.verdict %></h3>
+        <p class="muted small">
+          <%= match.model %> ·
+          <%= match.prompt_tokens %> input + <%= match.completion_tokens %> output tokens
+          <% if match.cached_input_tokens.to_i.positive? %>
+            · <span class="cache-hit"><%= match.cached_input_tokens %> cached (~0.1× cost)</span>
+          <% end %>
+          · scored <%= time_ago_in_words(match.scored_at) %> ago
+        </p>
+      </div>
+    </div>
+
+    <h4>Reasoning</h4>
+    <p><%= simple_format match.reasoning %></p>
+
+    <% if match.strengths.any? %>
+      <h4>Strengths</h4>
+      <ul><% match.strengths.each do |s| %><li><%= s %></li><% end %></ul>
+    <% end %>
+
+    <% if match.gaps.any? %>
+      <h4>Gaps</h4>
+      <ul><% match.gaps.each do |g| %><li><%= g %></li><% end %></ul>
+    <% end %>
+
+    <%= button_to "Re-score", job_job_match_path(job),
+                  method: :post,
+                  class: "btn btn-ghost",
+                  data: { turbo_method: :post } %>
+  <% end %>
+</div>

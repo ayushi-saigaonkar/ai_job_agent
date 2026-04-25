@@ -14,6 +14,8 @@
   <% if @job.posted_at %> · posted <%= time_ago_in_words(@job.posted_at) %> ago<% end %>
 </p>
 
+<%= render "jobs/match_panel", job: @job, match: @job.job_match %>
+
 <div class="card">
   <h3>Skills</h3>
   <% @job.skills.each do |s| %><span class="tag"><%= s %></span><% end %>
@@ -29,5 +31,5 @@
 <% end %>
 
 <p class="muted small">
-  Match scoring (Slice 2) and cover letter generation (Slice 3) will appear here.
+  Cover letter generation (Slice 3) and the application tracker (Slice 4) will appear here.
 </p>

@@ -17,4 +17,11 @@ class JobsController < ApplicationController
   def show
     @job = Job.find(params[:id])
   end
+
+  # Enqueue one ScoreJobMatchJob per unscored Job. Each broadcasts a Turbo Stream
+  # back to the index when it finishes, so badges fill in live.
+  def score_all
+    BulkScoreJobsJob.perform_later
+    redirect_to jobs_path, notice: "Scoring all unscored jobs in the background."
+  end
 end
