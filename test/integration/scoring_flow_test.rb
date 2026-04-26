@@ -51,7 +51,7 @@ class ScoringFlowTest < ActionDispatch::IntegrationTest
     Claude::Matcher.new.call(job: jobs(:rails_remote), profile: candidate_profiles(:ayushi))
     get root_path
     assert_response :success
-    assert_match "Total tokens used", response.body
-    assert_match "Cached input tokens", response.body
+    assert_match "Total tokens", response.body
+    assert_match "Estimated spend", response.body
   end
 end

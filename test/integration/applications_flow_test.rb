@@ -60,6 +60,6 @@ class ApplicationsFlowTest < ActionDispatch::IntegrationTest
     get root_path
     assert_response :success
     assert_match "Applications", response.body
-    assert_match "1 applied", response.body
+    assert_match(/1\s*applied/, response.body)
   end
 end

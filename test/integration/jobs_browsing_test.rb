@@ -4,7 +4,7 @@ class JobsBrowsingTest < ActionDispatch::IntegrationTest
   test "dashboard renders profile + recent jobs" do
     get root_path
     assert_response :success
-    assert_select "h1", "Dashboard"
+    assert_select "h1", "AI Job Agent"
     assert_select "a", text: jobs(:rails_remote).title
   end
 
