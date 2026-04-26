@@ -1,0 +1,12 @@
+applied_rails:
+  job:                   rails_remote
+  candidate_profile:     ayushi
+  status:                1   # applied
+  applied_at:            <%= 2.days.ago.iso8601 %>
+  last_status_change_at: <%= 2.days.ago.iso8601 %>
+
+saved_devops:
+  job:                   devops_onsite
+  candidate_profile:     ayushi
+  status:                0   # saved
+  last_status_change_at: <%= 1.day.ago.iso8601 %>

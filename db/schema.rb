@@ -10,9 +10,23 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_04_25_180659) do
+ActiveRecord::Schema[8.1].define(version: 2026_04_26_083420) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "applications", force: :cascade do |t|
+    t.datetime "applied_at"
+    t.bigint "candidate_profile_id", null: false
+    t.datetime "created_at", null: false
+    t.bigint "job_id", null: false
+    t.datetime "last_status_change_at", null: false
+    t.text "notes"
+    t.integer "status", default: 0, null: false
+    t.datetime "updated_at", null: false
+    t.index ["candidate_profile_id"], name: "index_applications_on_candidate_profile_id"
+    t.index ["job_id"], name: "index_applications_on_job_id", unique: true
+    t.index ["status"], name: "index_applications_on_status"
+  end
 
   create_table "candidate_profiles", force: :cascade do |t|
     t.text "base_resume"
@@ -74,6 +88,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_04_25_180659) do
     t.index ["skills"], name: "index_jobs_on_skills", using: :gin
   end
 
+  add_foreign_key "applications", "candidate_profiles"
+  add_foreign_key "applications", "jobs"
   add_foreign_key "job_matches", "candidate_profiles"
   add_foreign_key "job_matches", "jobs"
 end

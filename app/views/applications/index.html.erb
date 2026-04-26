@@ -1,0 +1,29 @@
+<% content_for :title, "Applications" %>
+
+<h1>Applications <span class="muted small">(<%= @counts.values.sum %> total)</span></h1>
+
+<div class="kanban">
+  <% ApplicationsController::COLUMNS.each do |status| %>
+    <div class="kanban-col">
+      <h3 class="kanban-col-header">
+        <span class="status-pill status-<%= status %>"><%= Application::STATUS_LABELS[status] %></span>
+        <span class="muted small"><%= @counts[status] %></span>
+      </h3>
+
+      <% @apps_by_status[status].each do |app| %>
+        <%= render "applications/kanban_card", application: app %>
+      <% end %>
+
+      <% if @apps_by_status[status].empty? %>
+        <p class="muted small kanban-empty">—</p>
+      <% end %>
+    </div>
+  <% end %>
+</div>
+
+<% if @counts.values.sum.zero? %>
+  <p class="muted">
+    No applications yet. <%= link_to "Browse jobs", jobs_path %> and click
+    <em>Save for later</em> or <em>Mark applied</em> to start tracking.
+  </p>
+<% end %>

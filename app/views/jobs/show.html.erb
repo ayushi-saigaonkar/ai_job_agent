@@ -16,6 +16,8 @@
 
 <%= render "jobs/match_panel", job: @job, match: @job.job_match %>
 
+<%= render "applications/job_panel", job: @job, application: @job.application %>
+
 <div class="card">
   <h3>Skills</h3>
   <% @job.skills.each do |s| %><span class="tag"><%= s %></span><% end %>
@@ -30,6 +32,3 @@
   <p><a href="<%= @job.apply_url %>" target="_blank" rel="noopener" class="btn">Open apply page ↗</a></p>
 <% end %>
 
-<p class="muted small">
-  Cover letter generation (Slice 3) and the application tracker (Slice 4) will appear here.
-</p>

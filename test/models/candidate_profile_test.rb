@@ -22,6 +22,7 @@ class CandidateProfileTest < ActiveSupport::TestCase
   end
 
   test ".instance raises when no profile exists" do
+    Application.delete_all
     JobMatch.delete_all
     CandidateProfile.delete_all
     assert_raises(ActiveRecord::RecordNotFound) { CandidateProfile.instance }

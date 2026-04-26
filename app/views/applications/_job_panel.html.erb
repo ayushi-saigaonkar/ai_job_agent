@@ -1,0 +1,33 @@
+<%# locals: (job:, application: nil) %>
+<div id="<%= dom_id(job, :app_panel) %>" class="card app-panel">
+  <h3>Application</h3>
+
+  <% if application.nil? || application.new_record? %>
+    <p class="muted">Not in your tracker yet.</p>
+    <div class="app-actions">
+      <%= button_to "Save for later", job_application_path(job, status: "saved"),
+                    method: :post, class: "btn btn-ghost",
+                    data: { turbo_method: :post } %>
+      <%= button_to "Mark applied", job_application_path(job, status: "applied"),
+                    method: :post, class: "btn",
+                    data: { turbo_method: :post } %>
+    </div>
+  <% else %>
+    <p>
+      <span class="status-pill status-<%= application.status %>"><%= application.status_label %></span>
+      <span class="muted small">
+        · last change <%= time_ago_in_words(application.last_status_change_at) %> ago
+        <% if application.applied_at %> · applied <%= application.applied_at.to_date %><% end %>
+      </span>
+    </p>
+
+    <%= form_with model: application, url: job_application_path(job), method: :patch,
+                  local: true, class: "status-form",
+                  data: { controller: "kanban-status" } do |f| %>
+      <label class="muted small">Change status</label>
+      <%= f.select :status, Application.statuses.keys.map { |s| [ Application::STATUS_LABELS[s], s ] },
+                   {}, data: { action: "change->kanban-status#submit" } %>
+      <noscript><%= f.submit "Save", class: "btn" %></noscript>
+    <% end %>
+  <% end %>
+</div>

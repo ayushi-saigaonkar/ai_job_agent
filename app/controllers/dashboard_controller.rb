@@ -8,5 +8,6 @@ class DashboardController < ApplicationController
     @prompt_tokens     = JobMatch.sum(:prompt_tokens)
     @completion_tokens = JobMatch.sum(:completion_tokens)
     @cached_tokens     = JobMatch.sum(:cached_input_tokens)
+    @apps_by_status    = Application.group(:status).count  # keys are string statuses ("saved", "applied", ...)
   end
 end

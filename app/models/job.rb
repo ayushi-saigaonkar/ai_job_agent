@@ -1,5 +1,6 @@
 class Job < ApplicationRecord
-  has_one :job_match, dependent: :destroy
+  has_one :job_match,   dependent: :destroy
+  has_one :application, dependent: :destroy
 
   validates :external_id, :title, :company, :description, presence: true
   # `source` has a NOT NULL + default "seed" at the DB level — no model-level validation needed.
@@ -13,7 +14,7 @@ class Job < ApplicationRecord
 
   def salary_range
     return nil unless salary_min || salary_max
-    parts = [salary_min, salary_max].compact.map { |v| "#{currency} #{v / 1000}k" }
+    parts = [ salary_min, salary_max ].compact.map { |v| "#{currency} #{v / 1000}k" }
     parts.uniq.join("–")
   end
 end

@@ -1,0 +1,19 @@
+<%# locals: (application:) %>
+<div class="kanban-card" id="<%= dom_id(application) %>">
+  <%= link_to application.job.title, application.job, class: "brand small" %>
+  <div class="meta small"><%= application.job.company %></div>
+  <div class="meta small">
+    <% if application.job.job_match %>
+      <%= render "jobs/score_badge", job: application.job, match: application.job.job_match %>
+    <% end %>
+    · <%= time_ago_in_words(application.last_status_change_at) %> ago
+  </div>
+
+  <%= form_with model: application, url: job_application_path(application.job),
+                method: :patch, local: true, class: "kanban-form",
+                data: { controller: "kanban-status" } do |f| %>
+    <input type="hidden" name="return_to" value="<%= applications_path %>">
+    <%= f.select :status, Application.statuses.keys.map { |s| [ Application::STATUS_LABELS[s], s ] },
+                 {}, data: { action: "change->kanban-status#submit" }, class: "kanban-status-select" %>
+  <% end %>
+</div>

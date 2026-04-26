@@ -25,6 +25,17 @@
     <div class="num"><%= @cached_tokens %></div>
     <div class="label">Cached input tokens (≈ 0.1× price)</div>
   </div>
+  <div class="stat">
+    <div class="num"><%= @apps_by_status.values.sum %></div>
+    <div class="label">
+      Applications
+      <% if @apps_by_status.any? %>
+        <span class="muted small">
+          (<%= @apps_by_status.map { |s, n| "#{n} #{s}" }.join(", ") %>)
+        </span>
+      <% end %>
+    </div>
+  </div>
 </div>
 
 <p>
