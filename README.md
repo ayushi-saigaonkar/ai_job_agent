@@ -87,7 +87,20 @@ sdk.messages.create(
 )
 ```
 
-The first call writes the cache (~1.25× input price); every subsequent call within ~5 minutes reads it for ~0.1× input price. The `JobMatch#cached_input_tokens` column captures the savings, and the dashboard rolls them up into a per-session cost estimate. A "Score all 32 jobs" run lands around 25¢ on Sonnet 4.6.
+The first call writes the cache (~1.25× input price); every subsequent call within ~5 minutes reads it for ~0.1× input price. The `JobMatch#cached_input_tokens` column captures the savings, and the dashboard rolls them up into a per-session cost estimate.
+
+**Measured on a real 32-job run** (Sonnet 4.6, sequential):
+
+|  | Without caching | With caching |
+|---|---|---|
+| Uncached input tokens | 96,341 | 17,749 |
+| Cached read tokens | — | 78,592 |
+| Output tokens | 15,332 | 15,332 |
+| **Total cost** | **52¢** | **31¢** |
+
+73% reduction on the input portion → 41% reduction on total run cost (the output tokens, charged at full price, dominate the bill). The cached system block stays under Sonnet 4.6's 5-minute ephemeral TTL across the whole sequential run.
+
+**Important — Sonnet 4.6's 2048-token cache floor.** Caches silently won't activate below the per-model minimum. The matcher's system prompt was originally ~1300 tokens and never cached even though `cache_control: ephemeral` was set correctly — the SDK doesn't error, it just returns `cache_creation_input_tokens: 0`. The current prompt is padded to ~2.5k tokens (with a substantive scoring rubric + worked examples that improve scoring quality on their own merits), comfortably above the floor. Always verify via `messages.count_tokens` (free) before assuming a cache marker is doing anything.
 
 ### Tool use for structured output
 
