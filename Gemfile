@@ -17,7 +17,7 @@ gem "turbo-rails"
 gem "stimulus-rails"
 
 # Claude API integration (Slice 2). Pin major version so SDK changes don't surprise us.
-gem "anthropic", "~> 1.0"
+gem "anthropic", "~> 1.44"
 
 # Use Active Model has_secure_password [https://guides.rubyonrails.org/active_model_basics.html#securepassword]
 # gem "bcrypt", "~> 3.1.7"
